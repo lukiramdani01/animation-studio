@@ -2412,8 +2412,8 @@
 
             const callGeminiAPI = async (payload, model = GEMINI_MODELS.text, opts = {}) => {
                 const { maxRetries = 3 } = opts;
-                const apiKey = (localStorage.getItem('user_gemini_key')||'').trim(); if (!apiKey) { if(window.openApiKeySetup) window.openApiKeySetup(); throw new Error('API key belum diisi \u2014 klik tombol kunci di kanan bawah.'); }
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+                const apiKey = "";
+                const apiUrl = `https://zckcctwqdpmuunwyydtz.supabase.co/functions/v1/gemini-proxy/v1beta/models/${model}:generateContent?key=${apiKey}`;
                 const delays = [1500, 3000, 6000];
                 let lastError;
 
@@ -7953,55 +7953,6 @@ Sesuaikan penampilannya (baju, riasan) agar nyambung jika dia mempromosikan prod
 
         }); // End of DOMContentLoaded
     </script>
-
-<!-- ===== API KEY SETUP (versi link publik) ===== -->
-<div id="apikey-setup-overlay" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#0f172a;border:1px solid #1e3a8a;border-radius:18px;max-width:440px;width:100%;padding:26px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 20px 60px rgba(37,99,235,.35);">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:22px;">&#128273;</div>
-      <div><div style="font-size:18px;font-weight:800;color:#fff;">Aktifkan AI</div><div style="font-size:12px;color:#94a3b8;">Sekali isi, tersimpan di browser ini</div></div>
-    </div>
-    <p style="font-size:13px;line-height:1.6;color:#cbd5e1;margin:0 0 14px;">Tempel <b>API key Google AI</b> (gratis) supaya fitur AI nyala. Cepat, tanpa kartu kredit:</p>
-    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-weight:700;padding:11px;border-radius:12px;text-decoration:none;margin-bottom:14px;">&#9312; Ambil API Key Gratis &rarr;</a>
-    <input id="apikey-input" type="text" autocomplete="off" placeholder="&#9313; Tempel API key di sini (AIza...)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:13px;margin-bottom:12px;" />
-    <button id="apikey-save" type="button" style="width:100%;background:#2563eb;color:#fff;font-weight:800;padding:12px;border:none;border-radius:12px;cursor:pointer;font-size:14px;">&#9314; Simpan &amp; Aktifkan</button>
-    <button id="apikey-close" type="button" style="width:100%;background:transparent;color:#64748b;padding:8px;border:none;cursor:pointer;font-size:12px;margin-top:6px;">Nanti saja</button>
-    <div id="apikey-msg" style="font-size:12px;color:#38bdf8;text-align:center;margin-top:8px;min-height:16px;"></div>
-  </div>
-</div>
-<button id="apikey-fab" type="button" onclick="window.openApiKeySetup()" title="Kunci API" style="position:fixed;bottom:18px;right:18px;z-index:999998;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(37,99,235,.5);">&#128273;</button>
-<script>
-  window.openApiKeySetup = function(){
-    var o=document.getElementById('apikey-setup-overlay');
-    var inp=document.getElementById('apikey-input');
-    try{ if(inp) inp.value=(localStorage.getItem('user_gemini_key')||''); }catch(e){}
-    if(o) o.style.display='flex';
-  };
-  (function(){
-    function save(){
-      var inp=document.getElementById('apikey-input');
-      var msg=document.getElementById('apikey-msg');
-      var v=(inp.value||'').trim();
-      if(!v){ msg.style.color='#f87171'; msg.textContent='Key masih kosong.'; return; }
-      try{ localStorage.setItem('user_gemini_key', v); }catch(e){}
-      msg.style.color='#22c55e'; msg.textContent='\u2713 Tersimpan! AI aktif. Coba lagi tombolnya.';
-      setTimeout(function(){ var o=document.getElementById('apikey-setup-overlay'); if(o)o.style.display='none'; }, 1100);
-    }
-    document.addEventListener('click', function(e){
-      if(!e.target) return;
-      if(e.target.id==='apikey-save') save();
-      if(e.target.id==='apikey-close'){ var o=document.getElementById('apikey-setup-overlay'); if(o)o.style.display='none'; }
-    });
-    window.addEventListener('load', function(){
-      setTimeout(function(){
-        var k='';
-        try{ k=(localStorage.getItem('user_gemini_key')||'').trim(); }catch(e){}
-        if(!k) window.openApiKeySetup();
-      }, 1300);
-    });
-  })();
-</script>
-
 </body>
 
 </html>
